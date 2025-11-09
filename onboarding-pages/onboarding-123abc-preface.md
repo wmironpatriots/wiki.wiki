@@ -1,4 +1,11 @@
 # Preface to Onboarding
+Welcome to onboarding, the process of getting you up to speed with our team's coding standards, practices, and workflows!
+
+Before you get started on anything, ensure that you complete **these prerequisites:
+* Install all tooling
+
+---
+
 While going through these pages, keep these three practices in mind as they will help you learn better:
 
 1. If you don’t understand a concept:
