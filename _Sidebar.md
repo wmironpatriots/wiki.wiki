@@ -1,5 +1,5 @@
 # Onboarding
-  * [Preface](onboarding-123abc-preface)
+  * [Preface](onboarding-preface)
   * [Onboarding A](onboarding-a)
   * [Onboarding B](onboarding-b)
   * [Onboarding C](onboarding-c)
