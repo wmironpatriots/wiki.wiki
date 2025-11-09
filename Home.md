@@ -5,6 +5,7 @@ Welcome to 6423 Software Team's internal wiki, providing essential guides and do
 1. **<a href="#what">What is this repository?</a>**
 2. **<a href="#how">How do I get started?</a>**
 3. **<a href="#where">Where can I get help or report an issue?</a>**
+4. **<a href="#contents">Table of Contents</a>**
 ---
 
 <a name="what" /></a>
@@ -24,3 +25,14 @@ If you are a new member looking to start the onboarding process, you should chec
 
 ## Where can I get help or report an issue?
 For any inquiries regarding pages in this repository, please contact any active maintainer on the [`AUTHORS.md`](https://github.com/wmironpatriots/wiki/blob/main/README.md) list
+
+<a name="contents" /></a>
+
+## Table of Contents
+* Onboarding
+    * [Preface](onboarding-123abc-preface)
+    * [Onboarding A](onboarding-a)
+    * [Onboarding B](onboarding-b)
+    * [Onboarding C](onboarding-c)
+* Tool Guides
+    * [Install Tooling](install-tooling)
