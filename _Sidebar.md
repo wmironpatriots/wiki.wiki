@@ -1,7 +1,6 @@
 # * Onboarding
-    * [Preface](onboarding-123abc-preface)
-    * [Onboarding A](onboarding-a)
-    * [Onboarding B](onboarding-b)
-    * [Onboarding C](onboarding-c)
+##    * [Preface](onboarding-123abc-preface)
+##    * [Onboarding B](onboarding-b)
+##    * [Onboarding C](onboarding-c)
 # * Tool Guides
-    * [Install Tooling](install-tooling)
+##    * [Install Tooling](install-tooling)
