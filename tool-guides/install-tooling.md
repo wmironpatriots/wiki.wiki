@@ -1,5 +1,7 @@
 # Install Tooling
+
 This is a quick guide for installing all essential tools for FRC software development!
+
 ---
 ## IDE setup
 An Integrated Development Environment (IDE), is an app bundled with a bunch of tools to make development easier for you. There are a few IDEs that you can use:
