@@ -18,7 +18,7 @@ This is an internal resource for FRC team 6423's software team, where members ca
 <a name="how" /></a>
 
 ## How do I get started?
-If you are a new member looking to start the onboarding process, you should check out the [onboarding A](./onboarding-pages/onboarding-a.md) page.
+If you are a new member looking to start the onboarding process, you should check out the [[onboarding-a]]
 
 <a name="where" /></a>
 
