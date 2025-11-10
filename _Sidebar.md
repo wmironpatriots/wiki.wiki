@@ -6,3 +6,4 @@
   * [Final Evaluation](final)
 # Tool Guides
   * [Install Tooling](install-tooling)
+  * [Filesystems and common CLI tools](filesystems-and-cli)

@@ -5,27 +5,22 @@ Before you get started on anything, ensure that you complete **these prerequisit
 
 ---
 ## Setting up the workspace
-To get started, you will need to fork this repository and then clone it to your computer
+To get started, you will need to cone this repository on your computer
 
-### 1. Fork this repository
-Go to https://github.com/wmironpatriots/wiki/fork
-* Make sure "Copy `main` branch only" is selected
-* Press "Create Fork"
-
-### 2. Clone your fork 
+### 1. Clone this repository 
 Open your terminal and run the following commands
 ```Bash
 mkdir documents # create a folder called "documents"
 
 cd documents # change working directory to the "documents" folder
 
-git clone https://github.com/<YOUR-USERNAME-GOES-HERE>/wiki.git # clone your fork
+git clone https://github.com/wmironpatriots/wiki.git # clone the repository
 
 cd wiki # go inside the cloned repository
 
-git checkout -b <YOUR-USERNAME-GOES_HERE> # create a new branch under your username
+git checkout -b <YOUR-USERNAME-GOES-HERE> # create a new branch under your username
 
-git remote add upstream https://github.com/wmironpatriots/wiki.git # create new remote named upstream linking to real repo
+git push -u origin <YOUR-USERNAME-GOES-HERE> # upload this new branch to github
 ```
 
 Make sure to replace the username placeholders with your username in lowercase
