@@ -129,3 +129,6 @@ The title of your issue should be the name of your feature. For example, if you'
 # 2. Clone Repo and Create Branch
 Next we need to clone or download the repository from GitHub to our computer, so we can work on code locally. If I wanted to clone our wiki repository, I would go to the repository's page on github and press the colored button that says "Code."
 ![img-info](./clone.png)
+I would then copy the url under HTTPS.
+
+Next, I would open a 
