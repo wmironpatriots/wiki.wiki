@@ -10,22 +10,18 @@ To get started, you will need to cone this repository on your computer
 ### 1. Clone this repository 
 Open your terminal and run the following commands
 ```Bash
-mkdir documents # create a folder called "documents"
+mkdir documents # create a folder called "documents" (only required for windows users)
 
-cd documents # change working directory to the "documents" folder
+cd documents # change working directory to the "documents" folder (only required for windows users)
 
 git clone https://github.com/wmironpatriots/wiki.git # clone the repository
-
-cd wiki # go inside the cloned repository
-
-git checkout -b <YOUR-USERNAME-GOES-HERE> # create a new branch under your username
-
-git push -u origin <YOUR-USERNAME-GOES-HERE> # upload this new branch to github
 ```
 
-Make sure to replace the username placeholders with your username in lowercase
+This will download the repository to a new folder at `C:\Users\<your-computer-username>\documents\wiki` (`~/documents/wiki`)
 
 Don't worry too much about what these commands mean and do, we'll go over that later
+
+> If you're wondering why we create a new documents folder instead of using your computer's prexisting one, windows automatically will generate the documents folder in the one drive folder which completely fucks up permissions and makes it really annoying to do anything with Git or gradle.
 
 ### 3. Open the new `wiki` folder in your documents inside of VScode
 
