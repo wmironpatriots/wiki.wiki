@@ -23,4 +23,4 @@ If you are a new member looking to start the onboarding process, you should chec
 <a name="where" /></a>
 
 ## Where can I get help or report an issue?
-For any inquiries regarding pages in this repository, please contact any active maintainer on the [`AUTHORS.md`](https://github.com/wmironpatriots/wiki/blob/main/README.md) list
+For any inquiries regarding pages in this repository, please contact any active maintainer on the [`AUTHORS.md`](https://github.com/wmironpatriots/wiki/blob/main/AUTHORS.md) list
