@@ -6,5 +6,6 @@
   * [Final Evaluation](final)
 # Tool Guides
   * [Install Tooling](install-tooling)
-  * [Filesystems and common CLI tools](filesystems-and-cli)
+  * [Intro to Filesystems and common CLI tools](filesystems-and-cli)
+  * [Basic Git and GitHub](basic-git-github)
   * [Git/GitHub workflow](git-github-workflow)
