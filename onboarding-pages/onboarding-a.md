@@ -5,7 +5,8 @@ To get you started, we will provide you with resources you can use to assist you
 ## Prerequisites
 **We highly recommend reading these pages before this one:**
 * [Filesystems and common CLI tools](filesystems-and-cli)
-* [Basic Git and GitHub](basic-git-and-github)
+* [Basic Git and GitHub](basic-git-github)
+* [Team GitHub workflows](git-and-github-workflow)
 
 ---
 
