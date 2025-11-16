@@ -92,7 +92,7 @@ Test your skills by doing the following:
 * ***ADD*** your name and your username to the `MEMBERS.md` file
 * Push your new branch and the commits to GitHub
 * Create a Pull Request to merge your branch into main
-* Get two other members to review your code
+* Get one other member to review your code
 * Ping software lead to finalize merge (do not DM, send a message in server)
 
 ---
