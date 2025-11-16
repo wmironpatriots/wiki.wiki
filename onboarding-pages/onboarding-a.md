@@ -11,11 +11,11 @@ To get you started, we will provide you with resources you can use to assist you
 ---
 
 ## Learning Resources
-Here are some recommended resources
+Pick one:
 * [Head First Java](https://www.rcsdk12.org/cms/lib/NY01001156/Centricity/Domain/4951/Head_First_Java_Second_Edition.pdf)
-    * If you pick this you should only read:
+    * If you pick this, you should only read:
         * Chapters 1-4
-        * Chapters 5-6 (you don't need to actually make the game just understand how it works)
+        * Chapters 5-6 (you don't need to actually make the game, just understand how it works)
         * Chapters 7-8
         * Chapter 10 (ignore the date/calendar stuff at the end)
         * Chapter 11 (Just read the sections about handling exceptions)
@@ -23,17 +23,17 @@ Here are some recommended resources
 
 **It's important to note that we only want you to gain a familiarity with Java. Don't spend too much time, just get familiar enough with concepts and then move on. You'll have time later on to get the hang of things.**
 
-Java can be a confusing language to understand, so if you need help don't feel scared to ask expirenced members of your team!
+Java can be a confusing language to understand, so if you need help, don't feel scared to ask experienced members of your team!
 
 ---
 
 ## Exercises
-While completing these excersies, you should make sure that you follow the standard FRC 6423 GitHub feature workflow. If you don't know what that is, you clearly didn't read the prerequisite pages listed at the top :)
+While completing these exercises, you should make sure that you follow the standard FRC 6423 GitHub feature workflow. If you don't know what that is, you clearly didn't read the prerequisite pages listed at the top :)
 
 Create a branch called `<YOUR-USERNAME-GOES-HERE>/onboarding-a`, checkout it, and then do you work there. Once you finish, publish it on GitHub, create a pull request, and ping me for review.
 
-### Exercise 1 (Easy): 100 fibbonaci numbers
-Write a program to calculate 64 fibbonaci numbers in 1 second. From [Wikipedia](https://en.wikipedia.org/wiki/Fibonacci_sequence): 
+### Exercise 1 (Easy): 100 Fibonacci numbers
+Write a program to calculate 64 Fibonacci numbers in 1 second. From [Wikipedia](https://en.wikipedia.org/wiki/Fibonacci_sequence): 
 > In mathematics, the Fibonacci sequence is a sequence in which each element is the sum of the two elements that precede it. Numbers that are part of the Fibonacci sequence are known as Fibonacci numbers, commonly denoted Fn . Many writers begin the sequence with 0 and 1, although some authors start it from 1 and 1 and some (as did Fibonacci) from 1 and 2. Starting from 0 and 1, the sequence begins
 
     0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, ...
