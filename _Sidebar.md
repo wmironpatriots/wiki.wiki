@@ -7,4 +7,4 @@
 # Tool Guides
   * [Install Tooling](install-tooling)
   * [Filesystems and common CLI tools](filesystems-and-cli)
-  * [Basic Git and GitHub](basic-git-and-github)
+  * [Git/GitHub workflow](git-github-workflow)

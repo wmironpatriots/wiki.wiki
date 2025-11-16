@@ -4,7 +4,7 @@ In this guide we will go over the basics of Git and GitHub
 * Git is what we call a version control system
     * It allows us to keep track of different versions of our code over time.
     * We can see when files were created, how and when they've changed, and we can go back to previous versions.
-* You can kindof thing about Git as a complete history of a project
+* You can think of Git as a complete history of a project
 * Git runs locally on your machine
 
 # What is GitHub?
@@ -129,6 +129,3 @@ The title of your issue should be the name of your feature. For example, if you'
 # 2. Clone Repo and Create Branch
 Next we need to clone or download the repository from GitHub to our computer, so we can work on code locally. If I wanted to clone our wiki repository, I would go to the repository's page on github and press the colored button that says "Code."
 ![img-info](./clone.png)
-I would then copy the url under HTTPS.
-
-Next, I would open a 
