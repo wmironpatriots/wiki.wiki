@@ -1,7 +1,8 @@
 Welcome to onboarding, the process of getting you up to speed with our team's coding standards, practices, and workflows!
 
-Before you get started on anything, ensure that you complete **these prerequisites**:
-* Install all tools using the [Install Tooling](install-tooling) Guide
+## Prerequisites
+**You should read these pages before continuing:**
+* [Install Tooling](install-tooling)
 
 ---
 ## Setting up the workspace
