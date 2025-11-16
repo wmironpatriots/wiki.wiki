@@ -85,5 +85,16 @@ These come before any work gets done on a feature, fix, etc. Issues are tasks th
 * [Creating Issues](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue)
 
 ---
+# Evaluation
+Test your skills by doing the following:
+* Clone this repository [wmironpatriots/wiki](https://github.com/wmironpatriots/wiki)
+* Create a new branch under your username: `samIsCool123`
+* ***ADD*** your name and your username to the `MEMBERS.md` file
+* Push your new branch and the commits to GitHub
+* Create a Pull Request to merge your branch into main
+* Get two other members to review your code
+* Ping software lead to finalize merge (do not DM, send a message in server)
+
+---
 
 [Home Page](Home)
