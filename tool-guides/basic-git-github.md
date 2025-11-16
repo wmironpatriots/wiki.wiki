@@ -1,12 +1,12 @@
 In this guide, we will go over what Git and GitHub are and why we use them.
 
 # What is Git?
-As we develop our code, changes we make can quickly lead to bugs and issues. When it's not apparent what someone did, it can take copious amounts of time and development can massively slow down. To prevent this, we want the ability to take **snapshots** of our code everytime we make changes. In this way when something breaks or isn't working, we can easily go back to the previously working snap shot. This is called **version control**.
+As we develop our code, changes we make can quickly lead to bugs and issues. When it's not apparent what someone did, we can lose copious amounts of time debugging. To prevent this, we need the ability to take **snapshots** of our code every time related changes are made. In this way, when something breaks or isn't working, we can easily go back to the previously working snapshot. This is called **version control**.
 
 
-**Git is a version control system**. It allows us to take snapshots every time we make changes, and then we upload these snapshots to GitHub so other people on our team can access and work on our code as well. We call these snapshots commits, and Git stores a history of all the commits in our code. This means that when anything breaks and we struggle to fix it, we can either see what was changed between the last working commit and the most recent one, or we can just revert back to the last working commit. 
+**Git is a version control system**. It allows us to take snapshots of changes and then upload them to GitHub, so other people on our team can access and work on our code as well. We call these snapshots **commits**, and Git stores a history of commits for our code. This means that when anything breaks, and we struggle to fix it, we can either see what was changed between the last working commit and the most recent one, or we can just revert to the last working commit. 
 
-In addition, Git allows us to work in **branches**. These are different parrallel version of our code, and they allow us to work on different things at once. One member could work subsystem code while another works on autonomous routines.
+In addition, Git allows us to work in **branches**. These are different parallel version of our code, and they allow us to work on different things at once. One member could work on subsystem code while another works on autonomous routines.
 
 # How can I learn Git?
 We recommend the following basic resources for learning Git. 
@@ -40,12 +40,12 @@ Running `git pull` downloads all new commits on the branch you're working on. **
 As said before, `git push` uploads your new commits to the GitHub branch
 
 ### Quick note about conflicts
-If Git ever says you have conflicts when pulling code and you don't care about recent changes you've made, just run `git pull --force`
+If Git ever says you have conflicts when pulling code, and you don't care about recent changes you've made, just run `git pull --force`
 
-However, if Git says you have conflicts when pushing code, ***NEVER EVER FORCE PUSH***. Contact an expirenced member on your team immedietly. 
+However, if Git says you have conflicts when pushing code, ***NEVER EVER FORCE PUSH***. Contact an experienced member immediately. 
 
 # Final Tips and Tricks
-* Try to ensure that your code at least compiles before commiting
+* Try to ensure that your code at least compiles before committing
 * Follow https://udacity.github.io/git-styleguide/index.html when writing your commit messages
 * Before writing anything, remember to always
     * Check what branch you're on 
