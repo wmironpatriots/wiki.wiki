@@ -2,6 +2,7 @@ In this guide, we will go over what Git and GitHub are and why we use them.
 
 ## Prerequisites
 **We highly recommend reading these pages before this one:**
+* [Install Tooling](install-tooling)
 * [Filesystems and common CLI tools](filesystems-and-cli)
 
 # What is Git?

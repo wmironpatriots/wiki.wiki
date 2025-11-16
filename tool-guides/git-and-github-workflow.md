@@ -2,6 +2,7 @@ In this guide, we will go over our basic repository workflow and guidelines.
 
 ## Prerequisites
 **We highly recommend reading these pages before this one:**
+* [Install Tooling](install-tooling)
 * [Filesystems and common CLI tools](filesystems-and-cli)
 * [Basic Git/GitHub](basic-git-github)
 
