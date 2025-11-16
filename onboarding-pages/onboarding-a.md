@@ -3,7 +3,7 @@ Since the majority of our robot code is written in Java, **you are required to h
 To get you started, we will provide you with resources you can use to assist your learning. You can then complete a two part Java Evaluation to access your skills. **You must complete the evaluation to continue**
 
 ## Prerequisites
-**We highly recommend reading these pages before this one:**
+**You should read these pages before continuing:**
 * [Filesystems and common CLI tools](filesystems-and-cli)
 * [Basic Git and GitHub](basic-git-github)
 * [Team GitHub workflows](git-and-github-workflow)
