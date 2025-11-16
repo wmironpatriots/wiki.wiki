@@ -5,7 +5,7 @@
   * [Onboarding A: Java Evaluation](onboarding-a)
   * [Onboarding B: (WIP)](onboarding-b)
   * [Onboarding C: (WIP)](onboarding-c)
-  * [Final Evaluation](final)
+  * [Final Evaluation (WIP)](final)
 # Tool Guides
   * [Install Tooling](install-tooling)
   * [Intro to Filesystems and common CLI tools](filesystems-and-cli)
