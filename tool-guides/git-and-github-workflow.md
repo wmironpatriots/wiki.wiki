@@ -63,6 +63,7 @@ gitGraph TB:
 
 Branches also have types. Here are the three common ones:
 * feat: A new feature
+* tweak: A change to an existing feature
 * fix: A new fix
 * hotfix: A crucial fix; Will be merged into development and main
 
