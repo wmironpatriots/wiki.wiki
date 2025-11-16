@@ -1,5 +1,9 @@
 In this guide, we will go over what Git and GitHub are and why we use them.
 
+## Prerequisites
+**We highly recommend reading these pages before this one:**
+* [Filesystems and common CLI tools](filesystems-and-cli)
+
 # What is Git?
 As we develop our code, changes we make can quickly lead to bugs and issues. When it's not apparent what someone did, we can lose copious amounts of time debugging. To prevent this, we need the ability to take **snapshots** of our code every time related changes are made. In this way, when something breaks or isn't working, we can easily go back to the previously working snapshot. This is called **version control**.
 
