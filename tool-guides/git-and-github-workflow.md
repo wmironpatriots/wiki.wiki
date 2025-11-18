@@ -33,6 +33,7 @@ Ex.
 Pick from one of these types:
 * add: A new addition
 * del: A new deletion
+* mod: A modification
 * fix: A bug fix
 * docs: Changes to documentation
 * style: Formatting, missing semicolons, etc; no code change
