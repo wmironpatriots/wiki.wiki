@@ -3,6 +3,18 @@ Our team has designated access levels in our GitHub organization:
 * Level-1
 * Level-2
 
+Here is the base hierarchy of our subteam
+```mermaid
+stateDiagram-v2
+    SoftwareLead --> Mentors/Board
+    Mentors/Board --> SoftwareLead
+    SoftwareLead --> L2
+    SoftwareLead --> L1
+    L2 --> L0
+    SoftwareLead --> L0
+    L2 --> L1
+```
+
 # Level-0
 
 Level 0 members are new members of the team, aka, "rookies."
