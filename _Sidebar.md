@@ -1,9 +1,9 @@
 [Home](home)
 
 # Team Information
-  * [Essential Team Information]()
-  * [Our Contributor Code of Conduct](code-of-conduct)
-  * [Style Guide](style-guide)
+  * [Essential Team Information (WIP)]()
+  * [Our Contributor Code of Conduct (WIP)](code-of-conduct)
+  * [Style Guide (WIP)](style-guide)
   * [Member Access Levels](access-levels)
 
 # Onboarding
