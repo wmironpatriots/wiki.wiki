@@ -13,13 +13,15 @@ As we develop our code, changes we make can quickly lead to bugs and issues. Whe
 
 In addition, Git allows us to work in **branches**. These are different parallel version of our code, and they allow us to work on different things at once. One member could work on subsystem code while another works on autonomous routines.
 
-# How can I learn Git?
-We recommend the following basic resources for learning Git. 
+# Resources
+We recommend reading one of these pages:
 * [WPIlib's Git Guide](https://docs.wpilib.org/en/stable/docs/software/basic-programming/git-getting-started.html)
 * [GitHub Git Guide](https://docs.github.com/en/get-started/using-git/about-git?search-overlay-open=true)
 * [Video Guide](https://www.youtube.com/watch?v=r8jQ9hVA2qs&t=43s)
 
 # Example commands
+Here are some example commands that you can run. Keep in mind that this isn't a supplement for the Git Guides listed above
+
 ### `add`, `commit`, and `push`
 ```Bash
 git add . # Puts all of your changes on the stage
