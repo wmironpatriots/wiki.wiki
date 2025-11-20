@@ -20,7 +20,11 @@ L1 members are given the following permissions:
 
 # Level-2
 
-Level 2 members are the experienced maintainers. To get Level-2 access, a member must apply during offseason for this level of access.
+Level 2 members are the experienced maintainers. 
+
+To get Level-2 access, a member must:
+* be a veteran member (participated in one or more seasons with the team)
+* apply during offseason
 
 L2 members are given the following permissions:
 * All L1 perms
