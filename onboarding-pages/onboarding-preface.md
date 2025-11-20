@@ -2,7 +2,8 @@ Welcome to onboarding, the process of getting you up to speed with our team's co
 
 ## Prerequisites
 **You should read these pages before continuing:**
-* [Install Tooling](install-tooling)
+* [Essential Information about our **Team's Guidelines and Practices**](cont-index)
+* [Guide for Installing Tools](install-tooling)
 
 ---
 ## Setting up the workspace
