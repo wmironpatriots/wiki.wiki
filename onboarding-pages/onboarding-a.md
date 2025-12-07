@@ -32,7 +32,7 @@ While completing these exercises, you should make sure that you follow the stand
 
 Create a branch called `<YOUR-USERNAME-GOES-HERE>/onboarding-a`, checkout it, and then do you work there. Once you finish, publish it on GitHub, create a pull request, and ping me for review.
 
-### Exercise 1 (Easy): 100 Fibonacci numbers
+### Exercise 1 (Easy): 64 Fibonacci numbers
 Write a program to calculate 64 Fibonacci numbers in 1 second. From [Wikipedia](https://en.wikipedia.org/wiki/Fibonacci_sequence): 
 > In mathematics, the Fibonacci sequence is a sequence in which each element is the sum of the two elements that precede it. Numbers that are part of the Fibonacci sequence are known as Fibonacci numbers, commonly denoted Fn . Many writers begin the sequence with 0 and 1, although some authors start it from 1 and 1 and some (as did Fibonacci) from 1 and 2. Starting from 0 and 1, the sequence begins
 
