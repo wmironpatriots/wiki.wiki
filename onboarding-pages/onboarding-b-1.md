@@ -33,7 +33,7 @@ Pivot Subsystems, is just a mechanism that rotates to positions around a point w
 
 Elevators are subsystems designed to lift other subsystems. This is useful when dealing with games where things need to be placed high. 
 
-![img-info](./cascade.gif)
+![img-info](cascade)
 
 There are two types of elevators: Cascade and Continuous, however you'll typically only deal with cascade. In a cascade elevator, each stage of it moves the same amount from its base.
 
