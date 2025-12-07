@@ -10,8 +10,15 @@
 # Onboarding
   * [Preface](onboarding-preface)
     * [Onboarding A: Java Evaluation](onboarding-a)
-    * [Onboarding B: (WIP)](onboarding-b)
-    * [Onboarding C: (WIP)](onboarding-c)
+    * [Onboarding B: Subsystems (WIP)](onboarding-b)
+      * [B.1: Intro to Subsystems](b-1)
+      * [B.2: Hardware](b-2)
+      * [B.3: The I/O Architecture](b-3)
+      * [B.4: GenericServoSubsystems and extensions]
+      * [B.5: Ex. 1 ~ Roller Subsystem]
+      * [B.6: Ex. 2 ~ Flywheel Shooter Subsystem]
+      * [B.7: Ex. 3 ~ Pivoting Intake Subsystem]
+      * [B.8: Ex. 4 ~ Elevator Subsystem]
     * [Final Evaluation (WIP)](final)
 
 # Tool Guides
