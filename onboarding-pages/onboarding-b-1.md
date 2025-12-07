@@ -14,7 +14,7 @@ Rollers are sets of wheels usually used to manipulate game pieces by "rolling" t
 
 ### The Shooter Subsystem
 
-![img-info](./2910shooter.gif)
+![img-info](2910shooter.gif)
 
 Shooter subsytems are used to launch pieces in the air. This is often done with a flywheel, a wheel with extremely high moi.
 
