@@ -11,7 +11,7 @@
   * [Preface](onboarding-preface)
     * [Onboarding A: Java Evaluation](onboarding-a)
     * [Onboarding B: Subsystems (WIP)](onboarding-b)
-      * [B.1: Intro to Subsystems](b-1)
+      * [B.1: Intro to Subsystems](onboarding-b-1)
       * [B.2: Hardware](b-2)
       * [B.3: The I/O Architecture](b-3)
       * [B.4: GenericServoSubsystems and extensions]
