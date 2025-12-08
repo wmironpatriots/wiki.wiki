@@ -1,9 +1,8 @@
 # [Home](home)
 # Team Information
-  * [Subteam Structure (WIP)](subteam-structure)
-  * [Our Contributor Code of Conduct (WIP)](code-of-conduct)
-  * [Style Guide (WIP)](style-guide)
-  * [Git/GitHub workflow (WIP)](git-and-github-workflow)
+  * [Subteam Structure](subteam-structure)
+  * [Our Contributor Code of Conduct](code-of-conduct)
+  * [Style Guide](style-guide)
 
 # Onboarding
   * [Preface](onboarding-preface)
@@ -22,4 +21,4 @@
 # Tool Guides
   * [Install Tooling](install-tooling)
   * [Intro to Filesystems and common CLI tools](filesystems-and-cli)
-  * [Intro to Git and GitHub](basic-git-github)
+  * [Intro to Git and GitHub (OUTDATED)](basic-git-github)
