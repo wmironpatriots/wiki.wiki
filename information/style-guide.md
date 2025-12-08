@@ -89,8 +89,7 @@ git commit -m "I did something haha ha" -s
 Pull requests are always only merged into development. When creating a PR, the title should be the branch name followed by a short but descriptive summary of your feature. Use the imperative present tense.
 
 ```
-Format:
-    folder/branch-name: description
+folder/branch-name: description
 ```
 
 If you need to provide more context about your PR, do that in the description. Remember to write concisely.
