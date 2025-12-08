@@ -1,4 +1,4 @@
-# Introduction to Subsystems
+# B.1 Introduction to Subsystems
 In robotics, it's often easier to consider a robot in chunks when programming. It's easier to consider how the actions of smaller units combine into a full action. 
 
 This is the underlying idea behind subsystems; we take a collection of related hardware and consider it a unit, allowing us to simplify things to a large degree. This section will focus on different types of common subsystems along with how we program each of them.
