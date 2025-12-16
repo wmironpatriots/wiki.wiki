@@ -103,4 +103,4 @@ public class Intake extends SubsystemBase {
 ## Closing thoughts
 In this section we've learned how we can seperate our subsystem into layers for both clarity and simulating logic without a real robot. However, if we were to implement this boilerplate logic everytime we created a new subsystem, it would end up being extremely tedious. In the next section, we'll discuss how we can reduce.
 
-[Previous Page: B.2](b-2) | [Next Page: B.4] | [Home Page](Home)
+[Previous Page: B.2](onboarding-b-2) | [Next Page: B.4](onboarding-b-4) | [Home Page](Home)
