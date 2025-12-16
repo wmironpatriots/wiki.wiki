@@ -4,6 +4,7 @@ In this section, we will program a simple roller subsystem. Out of all the subsy
 We will be modeling the roller component of the 1778 2024 pivot intake:
 
 ![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-5-1.png)
+> [CAD LINK](https://cad.onshape.com/documents/bcbf24dd5a87e45bf4e7feb1/w/ffa6c81a1dfe71234cde9aca/e/e925d7cf2a2b03135bc67046?renderMode=0&uiState=69418757c8f85f30fa015d5e)
 
 ## Subsystem Hardware
 
