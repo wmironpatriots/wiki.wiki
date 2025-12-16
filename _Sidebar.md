@@ -13,7 +13,7 @@
       * [B.3: The I/O Architecture](onboarding-b-3)
       * [B.4: The ServoIO & Base Subsystem Classes](onboarding-b-4)
       * The Examples
-        * [B.5: Ex. 1 ~ Roller Subsystem]
+        * [B.5: Ex. 1 ~ Roller Subsystem](onboarding-b-5)
         * [B.6: Ex. 2 ~ Flywheel Shooter Subsystem]
         * [B.7: Ex. 3 ~ Pivoting Intake Subsystem]
         * [B.8: Ex. 4 ~ Elevator Subsystem]
