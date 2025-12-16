@@ -17,8 +17,11 @@
         * [B.6: Ex. 2 ~ Flywheel Shooter Subsystem]
         * [B.7: Ex. 3 ~ Pivoting Intake Subsystem]
         * [B.8: Ex. 4 ~ Elevator Subsystem]
-      * The Evaluation
-    * [Final Evaluation (WIP)](final)
+      * Evaluations
+        * Evaluation 1: FRC 1690's 2024 Pivot Shooter
+        * Evaluation 2: FRC 6328's 2024 Backpack
+        * Evaluation 3: FRC 1678's 2023 Arm Pivot
+    * [Final Evaluation]
 
 # Tool Guides
   * [Install Tooling](install-tooling)
