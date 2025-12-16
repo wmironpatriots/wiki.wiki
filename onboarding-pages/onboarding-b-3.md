@@ -3,7 +3,7 @@ A traditional subsystem has two many components:
 * ***The Hardware Interface***
 * ***The Public Interface***
 
-![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/io.png)
+![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-3-1.png)
 > Figure A
 
 The ***Hardware Interface (aka the I/O layer)*** is the layer containing code used to interact with hardware. For example, this layer could contain code for reading sensors or controling motors.
@@ -12,7 +12,7 @@ The ***Public Interface*** is the layer contains code that the rest of the robot
 
 Seperating our subsystem code into layers like this not only improves readability, but it also allow us to easily add simulation support for our code.
 
-![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/io-diff.png)
+![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-3-2.png)
 > Figure B
 
 As shown in **Fig. B**, our ***I/O layer*** will be a Java Interface listing all hardware interaction methods (Ex. `setMotorVolts(double volts)`, `limitSwitch()`, etc.). We can create different version of this layer for different hardware; we can have an implementation for our real robot's hardware and we can have one for our physics simulator.
@@ -103,4 +103,4 @@ public class Intake extends SubsystemBase {
 ## Closing thoughts
 In this section we've learned how we can seperate our subsystem into layers for both clarity and simulating logic without a real robot. However, if we were to implement this boilerplate logic everytime we created a new subsystem, it would end up being extremely tedious. In the next section, we'll discuss how we can reduce.
 
-[Previous Page: B.2](onboarding-b-2) | [Next Page: B.4](onboarding-b-4) | [Home Page](Home)
+[Previous Page: B.2 ~ Hardware](onboarding-b-2) | [Next Page: B.4 ~ The ServoIO & Base Subsystem Classes](onboarding-b-4) | [Home Page](Home)
