@@ -9,9 +9,9 @@
     * [Onboarding A: Java Evaluation](onboarding-a)
     * [Onboarding B: Subsystems (WIP)](onboarding-b)
       * [B.1: Intro to Subsystems](onboarding-b-1)
-      * [B.2: Hardware (OUTDATED)](onboarding-b-2)
+      * [B.2: Hardware (TO REDO)](onboarding-b-2)
       * [B.3: The I/O Architecture](onboarding-b-3)
-      * [B.4: GenericServoSubsystems and extensions]
+      * [B.4: The ServoIO & Base Subsystem Classes]
       * [B.5: Ex. 1 ~ Roller Subsystem]
       * [B.6: Ex. 2 ~ Flywheel Shooter Subsystem]
       * [B.7: Ex. 3 ~ Pivoting Intake Subsystem]

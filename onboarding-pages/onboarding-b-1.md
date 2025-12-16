@@ -40,4 +40,4 @@ There are two types of elevators: Cascade and Continuous, however you'll typical
 You can read more about them from the FRCdesign pages
 * [FRCDesign 2A Basic Shooter](https://www.frcdesign.org/learning-course/stage2/2D/introduction/)
 
-[Next Page: B.2](b-2) | [Home Page](Home)
+[Next Page: B.2](onboarding-b-2) | [Home Page](Home)
