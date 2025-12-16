@@ -52,4 +52,4 @@ public class Roller extends MotorSubsystem {
 
 You may notice that we take some values from a Constants class here by the name of `RollerConstants.java`. This file should contain all subsystem specific constants like motor ids and raw motor configurations.
 
-[Previous Page: B.3](onboarding-b-3) | [Next Page: B.4] | [Home Page](Home)
+[Previous Page: B.3](onboarding-b-3) | [Next Page: B.5](onboarding-b-5) | [Home Page](Home)

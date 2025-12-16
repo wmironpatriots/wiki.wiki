@@ -7,7 +7,7 @@
 # Onboarding
   * [Preface](onboarding-preface)
     * [Onboarding A: Java Evaluation](onboarding-a)
-    * [Onboarding B: Subsystems (WIP)](onboarding-b)
+    * [Onboarding B: Subsystems](onboarding-b)
       * [B.1: Intro to Subsystems](onboarding-b-1)
       * [B.2: Hardware (TO REDO)](onboarding-b-2)
       * [B.3: The I/O Architecture](onboarding-b-3)
