@@ -24,4 +24,32 @@ You can see the hierarchy of these classes in Fig. B
 ![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/subsystem-io-2.png)
 > Figure B
 
+## How can we actually utilize these classes?
+Lets try implementing a roller subsystem. For this subsystem, the `MotorSubsystem` base should suffice.
+
+We can build off a base by extending it:
+
+```Java
+package org.frc6423.robot.subsystems.roller;
+
+import org.frc6423.lib.driver.MotorSubsystem;
+import org.frc6423.lib.hardware.ServoIOKrakenFoc;
+
+/** A roller subsystem; extends {@link MotorSubsystem} */
+public class Roller extends MotorSubsystem {
+    public Roller() {
+        super(
+            new boolean[0], // If we have follower motors, we must create a boolean array expressing if their direction should be reveresed. This is a blank array here since this subsystem only has one motor
+            new ServoIOKrakenFoc(
+                RollerConstants.CANBUS_ID, 
+                RollerConstants.MOTOR_ID, 
+                RollerConstants.getTalonFxConfig()
+            ) // Here we define the ServoIO our subsystem will use, in this case it's the {@link ServoIOKrakenFoc}
+        );
+    }
+}
+```
+
+You may notice that we take some values from a Constants class here by the name of `RollerConstants.java`. This file should contain all subsystem specific constants like motor ids and raw motor configurations.
+
 [Previous Page: B.3](onboarding-b-3) | [Next Page: B.4] | [Home Page](Home)
