@@ -29,6 +29,7 @@ A single NEO motor is pulley/gear rigged to all polycarb rollers in this subsyst
 
 ## Mechanical Considerations
 
+![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-5-3.png)
 
 ---
 
@@ -38,6 +39,6 @@ To determine the setpoints of our subsystem, lets think about the actions we wan
 #### Intaking
 Obviously the main point of the intake roller subsystem is to collect notes (the orange ring game pieces).
 
-![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-5-3.png)
+![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-5-4.png)
 
 [Previous Page: B.4](onboarding-b-4) | [Next Page: B.6] | [Home Page](Home)
