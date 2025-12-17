@@ -44,7 +44,6 @@ When configuring our motor, we need to pick the positive direction for the motor
 
 ![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-5-4.png)
 
-
 ---
 
 ## Subsystem Actions
@@ -53,7 +52,9 @@ To determine the setpoints of our subsystem, lets think about the actions we wan
 #### Intaking
 Obviously the main point of the intake roller subsystem is to collect notes (the orange ring game pieces).
 
-![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-5-4.png)
+![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-5-5.png)
 > Figure C
+
+
 
 [Previous Page: B.4](onboarding-b-4) | [Next Page: B.6] | [Home Page](Home)
