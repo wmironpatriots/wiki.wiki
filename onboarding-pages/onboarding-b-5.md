@@ -65,7 +65,7 @@ The only thing that the Intake Roller Subsystem does is spin inwards (positive).
 #### Spitting
 Spitting is when an intake outakes a game piece to prevent jaming or give game pieces to other alliance members.
 
-![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-5-5.png)
+![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-5-6.png)
 > Figure D
 
 In Figure D we can see the full spit sequence:
