@@ -55,6 +55,4 @@ Obviously the main point of the intake roller subsystem is to collect notes (the
 ![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-5-5.png)
 > Figure C
 
-
-
 [Previous Page: B.4](onboarding-b-4) | [Next Page: B.6] | [Home Page](Home)
