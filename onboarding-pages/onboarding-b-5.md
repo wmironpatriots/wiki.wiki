@@ -55,4 +55,26 @@ Obviously the main point of the intake roller subsystem is to collect notes (the
 ![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-5-5.png)
 > Figure C
 
+In figure C, we can see the gist of this sequence:
+* The seperate Intake Pivot Subsystem pivots the entire intake outwards
+* While the intake is outwards the robot drives towards the note with the Roller Subsystem rolling inwards (positive)
+* Note catches and gets pulled in
+
+The only thing that the Intake Roller Subsystem does is spin inwards (positive). Neat.
+
+#### Spitting
+Spitting is when an intake outakes a game piece to prevent jaming or give game pieces to other alliance members.
+
+![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-5-5.png)
+> Figure D
+
+In Figure D we can see the full spit sequence:
+* The Intake Pivot Rotates to the spit angle
+* The Intake Rollers run at a fast outwards (negative) speed
+
+The only thing that the Intake Roller Subsystem does is spin outwards. Neat.
+
+---
+## Subsystem Constants
+
 [Previous Page: B.4](onboarding-b-4) | [Next Page: B.6] | [Home Page](Home)
