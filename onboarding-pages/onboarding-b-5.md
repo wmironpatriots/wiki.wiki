@@ -76,5 +76,139 @@ The only thing that the Intake Roller Subsystem does is spin outwards. Neat.
 
 ---
 ## Subsystem Constants
+Lets implement a constants class for our subsystem. In this section, there will be various code comments with the `!!!` symbols. This signifies that the comment exists only to guide you through this tutorial and should not be included in your actual code.
+
+Create a new file called `RollerConstants.java` in the path `src/main/java/org/frc6423/robot/subsystem/intake`
+
+```Java
+import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.ctre.phoenix6.signals.InvertedValue;
+import com.ctre.phoenix6.signals.NeutralModeValue;
+import edu.wpi.first.units.measure.Voltage;
+import org.frc6423.robot.Robot;
+
+public class RollerConstants {
+
+    /** Motor Constants */
+
+    public static final String CANBUS_ID = "SOUP"; // !!! All non-drive related Krakens will be located on the superstructure CAN bus with the ID of SOUP
+
+    public static final int ROLLER_ID = 0; // !!! This value represents the CAN ID of the roller motor. This is a value you must find from your team's matrice which contains all motor information
+
+    /** Speed Constants */
+
+    public static final Voltage SPEED_INTAKING = Volts.of(0.1);
+
+    public static final Voltage SPEED_SPITTING = Volts.of(-0.1);
+
+    /** Configs */
+
+    // !!! Here we define the RAW MOTOR CONFIGURATION for a Kraken x60 using CTRe's API
+    public static TalonFXConfiguration getTalonFxConfig() {
+        var config = new TalonFXConfiguration();
+
+        config.Audio.BeepOnBoot = true; // !!! Always true no matter what motor
+        config.Audio.BeepOnConfig = true; // !!! same as before
+
+        config.MotorOutput.NeutralMode = NeutralModeValue.Brake; // !!! same as above
+        config.MotorOutput.Inverted = InvertedValue.Clockwise_Positive; // !!! Remember from before, we derived the positive direction to be clockwise
+
+        // !!! Covered in more detailed in later in onboarding c
+        config.CurrentLimits.SupplyCurrentLimitEnable = Robot.isReal();
+        config.CurrentLimits.SupplyCurrentLimit = 40.0;
+        config.CurrentLimits.SupplyCurrentLowerLimit = 40.0;
+        config.CurrentLimits.SupplyCurrentLowerTime = 0.1;
+
+        // !!! Covered in more detailed in later in onboarding c
+        config.CurrentLimits.StatorCurrentLimitEnable = true;
+        config.CurrentLimits.StatorCurrentLimit = 40.0;
+
+        // !!! Voltage is always within the range of -12v to 12v
+        config.Voltage.PeakForwardVoltage = 12.0;
+        config.Voltage.PeakReverseVoltage = -12.0;
+
+        return config;
+    }
+}
+```
+
+You can commit this as following:
+```Bash
+git add .
+
+git commit -m "create Intake Roller Subsystem Constants class" -s
+```
+
+## Subsystem Class
+Create a new file called `Roller.java` in the path `src/main/java/org/frc6423/robot/subsystem/intake`
+
+This file will serve as the subsystem's public interface.
+
+```Java
+import org.frc6423.lib.driver.MotorSubsystem;
+import org.frc6423.lib.hardware.ServoIOKrakenFoc;
+
+public class Roller extends MotorSubsystem {
+    public Roller() {
+        super(
+            new boolean[0], // !!! should always be like this unless you're dealing with a multi-servo couple subsystem
+            new ServoIOKrakenFoc(
+                RollerConstants.CANBUS_ID,
+                RollerConstants.MOTOR_ID,
+                RollerConstants.getTalonFxConfig())); // !!! Create new Servo interface for a Kraken x44/60 with FOC enabled
+    }
+}
+```
+
+You can commit this as following:
+```Bash
+git add .
+
+git commit -m "create Intake Roller Subsystem class" -s
+```
+
+Congrats, you've created the `Roller` subsystem
+
+## Multi-Motor Roller Subsystems?
+When dealing with a complex roller subsystem with many rollers, it may be useful to create a coupled roller subsystem.
+
+> RollerConstants.java (revisted)
+```Java
+...
+
+public class RollerConstants {
+
+    /** Motor Constants */
+
+    public static final String CANBUS_ID = "SOUP";
+
+    public static final int PARENT_MOTOR_ID = 0;
+
+    public static final int CHILD_MOTOR_ID = 0;
+
+    public static final boolean[] FOLLOWERS_REVERSE = {false}; // !!! for each follower (in this case only one), we must specify whether it should copy the motion of the parent in the opposite direction
+
+    ...
+```
+
+> Roller.java (revisted)
+```Java
+import org.frc6423.lib.driver.MotorSubsystem;
+import org.frc6423.lib.hardware.ServoIOKrakenFoc;
+
+public class Roller extends MotorSubsystem {
+    public Roller() {
+        super(
+            RollerConstants.FOLLOWERS_REVERSE,
+            new ServoIOKrakenFoc(
+                RollerConstants.CANBUS_ID,
+                RollerConstants.PARENT_MOTOR_ID,
+                RollerConstants.getTalonFxConfig()),
+            new ServoIOKrakenFoc(
+                RollerConstants.CANBUS_ID,
+                RollerConstants.CHILD_MOTOR_ID,
+                RollerConstants.getTalonFxConfig()));
+    }
+```
 
 [Previous Page: B.4](onboarding-b-4) | [Next Page: B.6] | [Home Page](Home)
