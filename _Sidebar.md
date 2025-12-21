@@ -14,9 +14,9 @@
       * [B.4: The ServoIO & Base Subsystem Classes](onboarding-b-4)
       * [The Examples](onboarding-b-ex)
         * [B.5: Ex. 1 ~ Roller Subsystem](onboarding-b-5)
-        * [B.6: Ex. 2 ~ Flywheel Shooter Subsystem]
-        * [B.7: Ex. 3 ~ Pivoting Intake Subsystem]
-        * [B.8: Ex. 4 ~ Elevator Subsystem]
+        * [B.6: Ex. 2 ~ Flywheel Shooter Subsystem](onboarding-b-6)
+        * [B.7: Ex. 3 ~ Pivoting Intake Subsystem](onboarding-b-7)
+        * [B.8: Ex. 4 ~ Elevator Subsystem](onboarding-b-8)
       * Evaluations
         * Evaluation 1: FRC 1690's 2024 Pivot Shooter
         * Evaluation 2: FRC 6328's 2024 Backpack

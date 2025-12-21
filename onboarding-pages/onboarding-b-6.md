@@ -1,4 +1,4 @@
-# B.5: Ex. 2 ~ Flywheel Subsystem
+# B.6: Ex. 2 ~ Flywheel Subsystem
 In this section, we will program a simple flywheel subsystems.
 
 Flywheels are large wheels that spin at high velocities to launch gamme pieces at a high velocity. These wheels often have a high Moment of Inertia so they can easily store rotational energy, allowing for consistancy when shooting game pieces.
@@ -29,9 +29,16 @@ Taking a quick glance at the net system, we can see that the flywheel isn't the 
 For a flywheel subsystem, ***we want the system to run at a certain velocity***, meaning we must consider how speed is transformed throughout the system. In this instance, this is relativelys simple as the bottom two pulleys and the top one have 24 teeth each; the system has a 1:1 ratio and ***the flywheels will spin at exactly the same angular velocity the motors spin at***. This is consistant with the hood rollers as the pulley between them and the flywheel is also 1:1. If you want to learn more about calculating rations for gears/pulleys, read these FRCdesign pagees:
 * https://www.frcdesign.org/learning-course/stage1/1B/introduction/
 
-One last thing: We know that pulley preserve both power and angular motion, so ***when the motors spin counterclockwise, the flywheel will spin counter clockwise***. The pulley transfering power to the hood rollers goes into a gear system to flip the angular motion to clockwise.
+We know that pulley preserve both power and angular motion, so ***when the motors spin counterclockwise, the flywheel will spin counter clockwise***. The pulley transfering power to the hood rollers goes into a gear system to flip the angular motion to clockwise.
 
 When the flywheels spin clockwise, the ball will go outwards. Clockwise will be our positive.
+
+One last thing: we can try our best to get a motor to run at an angular velocity of 400 [RPM], however in the real world it will never be at exactly this speed. We need to account for the error and define a range of acceptable error from a setpoint with an epsilon. An epsilon is the greatest acceptable error from the setpoint, essentially if the following condition is fullfilled:
+```
+    epsilon > absolute-value-of(setpointVelocity - actualVelocity)
+```
+
+Epsilons can be quite large in the case of shooter subsystems. In this case, we'll go with an epsilon of +/- 500 [RPM]
 
 ---
 
@@ -71,7 +78,7 @@ public class ShooterConstants {
 
     /** SPEED */
 
-    public static final AngularVelocity EPSILON = RevolutionsPerSecond.of(0.1);
+    public static final AngularVelocity EPSILON = RevolutionsPerSecond.of( 500 / 60 );
 
     /** CONFIG */
     public static final TalonFXConfiguration getTalonFxConfig() {
