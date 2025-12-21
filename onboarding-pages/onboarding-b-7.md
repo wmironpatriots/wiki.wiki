@@ -26,7 +26,16 @@ We will finish modeling FRC 1778's 2024 pivot for this tutorial:
 ![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-7-4.png)
 > Figure(s) B
 
+***While this subsystem may use REV components, we will be substituting these with their CTRe equals.
+
 In this subsystem we have the following hardware:
-* 
+* Pivot Neo (REV) ----> Kraken x60 (CTRe)
+* Throughbore Encoder (REV) ----> Throughbore Encoder (CTRe)
+
+The power transfer of this subsystem is obviously a little complex, however since we'll just be using the throughbore encoder to measure position, we can split the ratios into 
+* the ratio between the encoder shaft and the actual pivot shaft ` 32 / 16 `
+* the ratio between the pivot motor and the encoder shaft ` 60 / 18 `
+
+If you're curious about how these ratios are calculated, ask a mech lead.
 
 [Previous Page: B.6](onboarding-b-6) | [Next Page: B.8](onboarding-b-8) | [Home Page](Home)

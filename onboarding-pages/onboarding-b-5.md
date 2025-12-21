@@ -20,7 +20,7 @@ We will be modeling the roller component of the 1778 2024 pivot intake:
 > Figure A
 
 In this subsystem we have the following hardware:
-* Roller Motor (NEO)
+* Roller Motor (REV)
 
 A single NEO motor is pulley/gear rigged to all polycarb rollers in this subsystem, which makes things extremely easily for us.
 
