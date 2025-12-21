@@ -210,4 +210,11 @@ public class Roller extends MotorSubsystem {
     }
 ```
 
+You can commit this as following:
+```Bash
+git add .
+
+git commit -m "create Roller Subsystem class" -s
+```
+
 [Previous Page: B.4](onboarding-b-4) | [Next Page: B.6](onboarding-b-6) | [Home Page](Home)
