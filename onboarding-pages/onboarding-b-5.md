@@ -1,5 +1,4 @@
 # B.5: Ex. 1 ~ Roller Subsystem
-<!-- TODO -->
 In this section, we will program a simple roller subsystem. Out of all the subsystems, roller subsystems are the easiest to program.
 
 We will be modeling the roller component of the 1778 2024 pivot intake:
@@ -211,4 +210,4 @@ public class Roller extends MotorSubsystem {
     }
 ```
 
-[Previous Page: B.4](onboarding-b-4) | [Next Page: B.6] | [Home Page](Home)
+[Previous Page: B.4](onboarding-b-4) | [Next Page: B.6](onboarding-b-6) | [Home Page](Home)
