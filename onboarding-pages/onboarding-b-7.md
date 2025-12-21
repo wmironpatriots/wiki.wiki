@@ -42,15 +42,24 @@ When the motor rotates Counterclockwise, the pivot rotates outwards. Countercloc
 
 ---
 
-## Subsystem Actions
-To derermine the setpoints of our subsystem, lets thing about the actions we want it to do.
-
-#### Intaking
+To determine the setpoints of our subsystem, lets think about the actions we want it to do.
 
 ![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-5-5.png)
-> Figure C
-
 ![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-5-6.png)
-> Figure C
+> Figure(s) C
+
+We can see from diagrams from the previous section, our pivot has 3 real positions:
+* Stowed (fully in)
+* Spitting (halfwayish out)
+* Intaking (fully out)
+
+Since this is a simulation, we'll just pretend the angles are as follows:
+* STOWED = 90 DEGREES
+* SPITTING = 45 DEGREES
+* INTAKING = 0 DEGREES
+
+Finally, we also need to determine an epsilon for this subsystem, just like how we did for the Flywheel subsystem. We want servo subsystems like the pivot to be very accurate and only have slight error, so we'll have an epsilon of ***2.5 Degrees***. To accomplish fast sequencing with an epsilon, we will need to heavily tune our subsystem later when testing.
+
+---
 
 [Previous Page: B.6](onboarding-b-6) | [Next Page: B.8](onboarding-b-8) | [Home Page](Home)
