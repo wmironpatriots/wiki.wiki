@@ -80,6 +80,8 @@ Lets implement a constants class for our subsystem. In this section, there will 
 Create a new file called `RollerConstants.java` in the path `src/main/java/org/frc6423/robot/subsystem/intake`
 
 ```Java
+package org.frc6423.robot.subsystem.intake;
+
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
