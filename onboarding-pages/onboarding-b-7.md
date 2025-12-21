@@ -38,4 +38,19 @@ The power transfer of this subsystem is obviously a little complex, however sinc
 
 If you're curious about how these ratios are calculated, ask a mech lead.
 
+When the motor rotates Counterclockwise, the pivot rotates outwards. Counterclockwise will be our positive.
+
+---
+
+## Subsystem Actions
+To derermine the setpoints of our subsystem, lets thing about the actions we want it to do.
+
+#### Intaking
+
+![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-5-5.png)
+> Figure C
+
+![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-5-6.png)
+> Figure C
+
 [Previous Page: B.6](onboarding-b-6) | [Next Page: B.8](onboarding-b-8) | [Home Page](Home)
