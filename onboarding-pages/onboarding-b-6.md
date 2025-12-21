@@ -45,6 +45,7 @@ Lets implement a constants class for our subsystem. In this section, there will 
 
 Create a new file called `ShooterConstants.java` in the path `src/main/java/org/frc6423/robot/subsystem/shooter`
 
+> ShooterConstants.java
 ```Java
 package org.frc6423.robot.subsystem.shooter;
 
@@ -119,6 +120,7 @@ git commit -m "create Shooter Subsystem Constants class" -s
 ```
 
 ## Subsystem Class
+> Shooter.java
 ```Java
 package org.frc6423.robot.subsystem.shooter;
 
