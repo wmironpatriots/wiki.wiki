@@ -1,160 +1,56 @@
-# B.6: Ex. 2 ~ Flywheel Subsystem
-In this section, we will program a simple flywheel subsystems.
+# B.6: Reading — Logging & Mechanism Debugging
 
-Flywheels are large wheels that spin at high velocities to launch gamme pieces at a high velocity. These wheels often have a high Moment of Inertia so they can easily store rotational energy, allowing for consistancy when shooting game pieces.
+A mechanism that behaves incorrectly gives us a question to investigate. Logs let us compare what the code requested with what the mechanism measured.
 
-We will be modeling the flywheel component of the 1678 2022 shooter.
+## Useful signals
 
-![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-6-1.png)
+These signals help explain what a mechanism is doing:
 
-***Please familiarize yourself with the robot using these resources.***
-> [1778 2024 REVEAL](https://www.youtube.com/watch?v=RiUaItTKomU)
+| Signal | What it helps explain |
+|---|---|
+| Requested action | What the operator or sequence asked for |
+| Target and measured position/velocity | Whether the mechanism followed the request |
+| Applied output | What effort the controller actually produced |
+| Raw and interpreted sensors | Whether polarity or filtering changed the meaning |
+| Ready, homed, and fault state | Why the next step was permitted or blocked |
+| Action start, finish, and interruption | Why behavior changed at a particular time |
 
-> [CAD LINK](https://cad.onshape.com/documents/5171f477c0b2b518f0252641/w/cbf30882b3a7cbd588a0ad5a/e/a8d11c6d37daaefe163e2d01?renderMode=0&leftPanel=false&uiState=69478e49e4dd8a0937680b06)
+Signal names include units, and related signals belong together. Timestamped data makes it possible to compare events that happened at the same time.
+
+Telemetry is how we expose live values or record them for later inspection. The exact dashboard and logging API belong to the project's selected toolchain. See [WPILib's telemetry guide](https://docs.wpilib.org/en/latest/docs/software/telemetry/telemetry.html).
+
+## Debugging a mechanism
+
+A useful investigation starts with a repeatable failure. The inputs show what was requested, the target shows what the mechanism tried to do, and the output and measurement show what actually happened.
+
+A change is easier to assess when the same scenario runs before and after it. Changing several settings at once makes it harder to tell which one mattered.
+
+A wrong ratio, direction, or sensor reading can look like a tuning problem. Changing gains won't fix the underlying measurement.
+
+## Common patterns
+
+| Observation | First things to investigate |
+|---|---|
+| Position changes by a consistent wrong scale | Units and gear/sensor ratios |
+| Measurement moves away from the target | Output direction and measurement sign |
+| Feeder waits forever | Readiness conditions, sensor state, timeout behavior |
+| Readiness flashes briefly | Dwell-time logic and actual velocity response |
+| A motor keeps running after cancellation | Cleanup behavior and other output writers |
+| Simulation moves instantly to every target | Whether the model represents dynamics |
+
+The signals help distinguish these possibilities.
+
+## Reading a graph
+
+A graph of target and measurement shows how well the mechanism follows the request. Output and state transitions help explain the response. A graph can show that the target was never set, the output saturated, the sensor was inverted, or the action ended early.
+
+A flywheel graph can show the feed event, speed drop, and recovery. For a position mechanism, both position and velocity matter when deciding whether a move has finished.
+
+## Further reading
+
+* [FRCSoftware: Debugging](https://frcsoftware.org/learning-course/stage0/debugging/) — compiler errors, runtime problems, and debugging tools.
+* [FRCSoftware: Control & Telemetry Overview](https://frcsoftware.org/learning-course/stage1/stage1c/stage-overview/) — why measurements matter.
 
 ---
 
-## Hardware & Mechanical Considerations
-![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-6-2.png)
-> Figure A 
-
-In this subsystem, we have the following hardware:
-* Flywheel Motor 1
-* Flywheel Motor 2 
-
-Since these motors run the same pulley system, this is a ***coupled motor set*** (a set of motors that will run the same output).
-
-Taking a quick glance at the net system, we can see that the flywheel isn't the only component that recives the rotational motion; the pulleys are also rigged to the top rollers of the hood. This serves as an ***anti-spin*** measure, as in Rapid-React balls with too much spin would end up bouncing out of the Hub.
-
-For a flywheel subsystem, ***we want the system to run at a certain velocity***, meaning we must consider how speed is transformed throughout the system. In this instance, this is relativelys simple as the bottom two pulleys and the top one have 24 teeth each; the system has a 1:1 ratio and ***the flywheels will spin at exactly the same angular velocity the motors spin at***. This is consistant with the hood rollers as the pulley between them and the flywheel is also 1:1. If you want to learn more about calculating rations for gears/pulleys, read these FRCdesign pagees:
-* https://www.frcdesign.org/learning-course/stage1/1B/introduction/
-
-We know that pulley preserve both power and angular motion, so ***when the motors spin counterclockwise, the flywheel will spin counter clockwise***. The pulley transfering power to the hood rollers goes into a gear system to flip the angular motion to clockwise.
-
-When the flywheels spin clockwise, the ball will go outwards. Clockwise will be our positive.
-
-One last thing: we can try our best to get a motor to run at an angular velocity of 400 [RPM], however in the real world it will never be at exactly this speed. We need to account for the error and define a range of acceptable error from a setpoint with an epsilon. An epsilon is the greatest acceptable error from the setpoint, essentially if the following condition is fullfilled:
-```
-    epsilon > absolute-value-of(setpointVelocity - actualVelocity)
-```
-
-Epsilons can be quite large in the case of shooter subsystems. In this case, we'll go with an epsilon of +/- 500 [RPM]
-
----
-
-### Subsystem Actions
-
-The flywheel is extremely simple in terms of actions. We only want to spin up the system to a certain velocity and hold the velocity until we feed it a ball. We don't have to add any extra commands or logic.
-
----
-## Subsystem Constants
-Lets implement a constants class for our subsystem. In this section, there will be various code comments with the `!!!` symbols. This signifies that the comment exists only to guide you through this tutorial and should not be included in your actual code.
-
-Create a new file called `ShooterConstants.java` in the path `src/main/java/org/frc6423/robot/subsystem/shooter`
-
-> ShooterConstants.java
-```Java
-package org.frc6423.robot.subsystem.shooter;
-
-...
-
-public class ShooterConstants {
-
-    /** HARDWARE */
-
-    public static final String CANBUS_ID = "SOUP"; // !!! All non-drive related Krakens will be located on the superstructure CAN bus with the ID of SOUP
-
-    // !!! Under you'll find the ids for both motors powering the system. We will designate one as the leader motor which we send signals to and one as the follower, which watches and copies what the leader does
-    public static final int LEADER_ID = 1;
-    
-    public static final int FOLLOWER_ID = 2;
-
-    public static final boolean[] FOLLOWERS_REVERSE = {false};
-
-    /** MECH */
-
-    // !!! if pulleys are ever changed, it's nice to have a single value to change
-    public static final double RATIO = 1 / 1; 
-
-    /** SPEED */
-
-    public static final AngularVelocity EPSILON = RevolutionsPerSecond.of( 500 / 60 );
-
-    /** CONFIG */
-    public static final TalonFXConfiguration getTalonFxConfig() {
-        var config = new TalonFXConfiguration();
-
-        config.Audio.BeepOnBoot = true;
-        config.Audio.BeepOnConfig = true;
-
-        config.MotorOutput.NeutralMode = NeutralModeValue.Brake;
-        config.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
-
-        config.CurrentLimits.SupplyCurrentLimitEnable = Robot.isReal();
-        config.CurrentLimits.SupplyCurrentLimit = 40.0;
-        config.CurrentLimits.SupplyCurrentLowerLimit = 40.0;
-        config.CurrentLimits.SupplyCurrentLowerTime = 0.1;
-
-        config.CurrentLimits.StatorCurrentLimitEnable = true;
-        config.CurrentLimits.StatorCurrentLimit = 100.0;
-
-        config.Voltage.PeakForwardVoltage = 12.0;
-        config.Voltage.PeakReverseVoltage = -12.0;
-
-        config.Feedback.SensorToMechanismRatio = RATIO;
-        config.ClosedLoopRamps.TorqueClosedLoopRampPeriod = 0.1;
-
-        config.Slot0.kS = 0.0;
-        config.Slot0.kV = 0.0;
-        config.Slot0.kA = 0.0;
-        config.Slot0.kP = 0.0;
-        config.Slot0.kI = 0.0;
-        config.Slot0.kD = 0.0;
-
-        config.MotionMagic.MotionMagicAcceleration = 400;
-        config.MotionMagic.MotionMagicJerk = 4000; // !!! jerk is the derivative of accel
-
-        return config;
-    }
-}
-```
-
-You can commit this as following:
-```Bash
-git add .
-
-git commit -m "create Shooter Subsystem Constants class" -s
-```
-
-## Subsystem Class
-> Shooter.java
-```Java
-package org.frc6423.robot.subsystem.shooter;
-
-...
-
-public class Shooter extends FlywheelSubsystem {
-    public Shooter() {
-        super(
-            ShooterConstants.EPSILON,
-            ShooterConstants.FOLLOWERS_REVERSE,
-            new ServoIOKrakenFoc(
-                ShooterConstants.CANBUS_ID,
-                ShooterConstants.LEADER_ID,
-                ShooterConstants.getTalonFxConfig()),
-            new ServoIOKrakenFoc(
-                ShooterConstants.CANBUS_ID,
-                ShooterConstants.FOLLOWER_ID,
-                ShooterConstants.getTalonFxConfig()));
-    }
-}
-```
-
-You can commit this as following:
-```Bash
-git add .
-
-git commit -m "create Shooter Subsystem class" -s
-```
-
-[Previous Page: B.5](onboarding-b-5) | [Next Page: B.7](onboarding-b-7) | [Home Page](Home)
+[Previous Page](onboarding-b-5) | [Next Page](onboarding-b-7) | [Home Page](Home)

@@ -1,56 +1,45 @@
-Welcome to onboarding, the process of getting you up to speed with our team's coding standards, practices, and workflows!
+# Onboarding Preface
 
-## Learning Roadmap
+Welcome to onboarding! We'll start with Java, then write mechanism code in simulation, and finally work on the REBUILT recode.
 
-Complete the [FRCSoftware foundation exercises](https://frcsoftware.org/learning-course/), using [Onboarding A](onboarding-a) for the Java evaluation and [Onboarding B](onboarding-b) as subsystem reference material.
+## Before you start
 
-Then continue with [Onboarding C: Simulation Project](onboarding-c), followed by [Onboarding D: REBUILT Recode](onboarding-d) and the [Final Evaluation](final). If the FRCSoftware exercises are already complete, start at C.
+* Read the [team guidelines](cont-index).
+* Follow [Install Tooling](install-tooling).
+* Read [Filesystems & CLI Basics](filesystems-and-cli) and [Git & GitHub Basics](basic-git-github).
+* Follow the [GitHub workflow](git-and-github-workflow) to create your username branch.
 
-The project pages are scaffolds; detailed requirements and lessons will be added later.
+## Setting up your workspace
 
-## Prerequisites
-**You should read these pages before continuing:**
-* [Essential Information about our **Team's Guidelines and Practices**](cont-index)
-* [Guide for Installing Tools](install-tooling)
+Clone the [training repository](https://github.com/wmironpatriots/wiki) for your assignment code:
 
----
-## Setting up the workspace
-To get started, you will need to cone this repository on your computer
-
-### 1. Clone this repository 
-Open your terminal and run the following commands
-```Bash
-mkdir documents # create a folder called "documents" (only required for windows users)
-
-cd documents # change working directory to the "documents" folder (only required for windows users)
-
-git clone https://github.com/wmironpatriots/wiki.git # clone the repository
+```sh
+git clone https://github.com/wmironpatriots/wiki.git
 ```
 
-This will download the repository to a new folder at `C:\Users\<your-computer-username>\documents\wiki` (`~/documents/wiki`)
+Create your username branch there using the [GitHub workflow](git-and-github-workflow).
 
-Don't worry too much about what these commands mean and do, we'll go over that later
+Keep your checkout in a local folder outside OneDrive or another sync service. Check where Documents actually lives; Windows may put it in OneDrive.
 
-> If you're wondering why we create a new documents folder instead of using your computer's prexisting one, windows automatically will generate the documents folder in the one drive folder which completely fucks up permissions and makes it really annoying to do anything with Git or gradle.
+In A, you'll run ordinary Java programs. In [B.8](onboarding-b-8), you'll create your own WPILib project inside `onboarding-B/mechanism-sim/` and open that project folder in WPILib VS Code. [B.1](onboarding-b-1) explains the files and OpMode framework first.
 
-### 3. Open the new `wiki` folder in your documents inside of VScode
+## How onboarding works
 
-You're now ready to start development!
+* [A: Java](onboarding-a) has reading and two required assignments: Fibonacci and the elevator.
+* [B: Mechanisms](onboarding-b) has the mechanism reading and roller/flywheel assignments.
+* [C: Coordinated Shooting](onboarding-c) has the coordination reading and integrated shooting assignment.
+* [D: REBUILT Recode](onboarding-d) is the shared robot project.
+* [Final Evaluation](final) is a demo and debugging assignment.
 
----
+Use **one branch named after your GitHub username** for everything. Push your assignments there and keep one onboarding PR open for review.
 
-## The 3 big tips
+FRCSoftware and WPILib links are reading resources. Use them when a topic needs more explanation. Completing a website's exercises doesn't replace the required assignments here.
 
-While going through these pages, keep these three practices in mind as they will help you learn better:
+## Getting help
 
-1. If you don’t understand a concept:
-    * Try and ask an expirenced member of the team
-    * Try and ask another software member
-    * Search it up yourself; Use google or an LLM
+Try the assignment yourself, but don't sit stuck for an entire meeting. Ask another member or the software lead. Show what you expected, what happened, and the code or error you're looking at.
 
-2. Do the practice problems and exercise on your own. You want to have an actual understanding of what you learn, searching up answers or getting them from other people should only come out of desperation.
-
-3. If you can’t find someone to help you, you can look it up or try using an LLM (chat gpt or gemini). Keep in mind that LLMs can unreliable.
+You can discuss ideas with other members. You still need to write and understand your own submission. If you use generated code, check that it works with our API version and that you can explain it.
 
 ---
 

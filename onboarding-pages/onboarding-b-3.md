@@ -1,106 +1,60 @@
-# B.3 The I/O subsystem architecture
-A traditional subsystem has two many components:
-* ***The Hardware Interface***
-* ***The Public Interface***
+# B.3: Reading — Hardware, Sensors & Calibration
 
-![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-3-1.png)
-> Figure A
+Software controls physical hardware by sending outputs and reading inputs. Each signal has a meaning that depends on the hardware and wiring.
 
-The ***Hardware Interface (aka the I/O layer)*** is the layer containing code used to interact with hardware. For example, this layer could contain code for reading sensors or controling motors.
+## Motors and motor controllers
 
-The ***Public Interface*** is the layer contains code that the rest of the robot can use to actually control the subsystem. For example, this layer could contain code for holding the subsystem at a speed or position until it detects something.
+![Motor hardware](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-2-1.png)
 
-Seperating our subsystem code into layers like this not only improves readability, but it also allow us to easily add simulation support for our code.
+A motor converts electrical energy into motion. Its motor controller handles electrical switching and may also run a control loop using sensor feedback. Some products combine the motor, controller, and sensors in one assembly; others use separate devices.
 
-![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-3-2.png)
-> Figure B
+Our examples use Kraken x44/x60 motors and also discuss NEO/Spark hardware. Different motors and controllers need different configurations. A small hobby servo and an FRC brushless motor/controller assembly are different kinds of hardware.
 
-As shown in **Fig. B**, our ***I/O layer*** will be a Java Interface listing all hardware interaction methods (Ex. `setMotorVolts(double volts)`, `limitSwitch()`, etc.). We can create different version of this layer for different hardware; we can have an implementation for our real robot's hardware and we can have one for our physics simulator.
+The robot's hardware map lists each device's bus or port, ID, wiring, and purpose. IDs and current limits in an example are not settings for every mechanism.
 
-This allows our simulation to be extremely useful for testing logic and sequencing. Since the underlying I/O logic is the only varying code between layers, there is a very good chance that when we transition between simulation hardware to real hardware, debugging time will be reduced.
+## Digital sensors
 
-## An example
-Here is a lowly fleshed example to help you digest this concept. In the example, we are programming a simple intake roller subsystem.
+### Limit switches
 
-> IntakeHardware.java
-```Java
-/** The base interface for the I/O layer */
-public interface IntakeHardware {
-    public double getAppliedVolts();
+![Limit switch](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-2-2.png)
 
-    public double getSupplyCurrentAmps();
+A limit switch changes an electrical signal when actuated. It can identify a homing position or detect contact with a game piece.
 
-    public double getStatorCurrentAmps();
+A raw value of true doesn't always mean "pressed." Wiring and normally open/normally closed contacts affect the reading. A name such as `isHomeSwitchPressed` describes the interpreted state after accounting for polarity.
 
-    public double getVelocityRpm();
+### Beam-break sensors
 
-    public double getTempCelsius();
+![Beam-break sensor](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-2-3.png)
 
-    public void setVolts(double volts);
+A beam-break uses an emitter and receiver. A passing piece interrupts the beam. As with a switch, electrical polarity determines how the raw signal becomes `hasPiece`.
 
-    public void setVelocity(double rpm);
-}
-```
+Sensors can briefly change as a piece vibrates or passes an edge. Debouncing requires a signal to remain in a state for a chosen duration before accepting that change. Too much filtering can miss a fast-moving piece, so the useful duration depends on the behavior.
 
-> IntakeHardwareReal.java
-```Java
-/** An impl for real hardware*/
-public class IntakeHardwareReal implements IntakeHardware {
-    public IntakeHardwareReal() {
-        ...
-    }
+## Encoders
 
-    public double getAppliedVolts() {
-        ...
-    }
+![Encoder](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-2-4.png)
 
-    public double getSupplyCurrentAmps() {
-        ...
-    }
+An encoder measures rotation. We can use that measurement to calculate motor velocity, arm angle, or elevator displacement.
 
-    public double getStatorCurrentAmps() {
-        ...
-    }
+A relative encoder tracks changes from a reference. Its reading alone generally does not establish where a mechanism is after startup. The program must restore or establish a meaningful zero.
 
-    public double getVelocityRpm() {
-        ...
-    }
+An absolute encoder reports a position within its measurement range without first moving to a home switch. A single-turn encoder repeats once per revolution. Its offset, direction, mounting ratio, and wraparound affect the reported mechanism position.
 
-    public double getTempCelsius() {
-        ...
-    }
+An absolute encoder can be useful on an elevator, but a single-turn reading on a shaft that turns many times does not uniquely identify the elevator's height. Whether it provides enough information depends on placement, gearing, range, and startup strategy.
 
-    public void setVolts(double volts) {
-        ...
-    }
+See [WPILib's encoder documentation](https://docs.wpilib.org/en/latest/docs/software/hardware-apis/sensors/encoders-software.html) for additional measurement and calibration details.
 
-    public void setVelocity(double rpm) {
-        ...
-    }
-}
-```
+## Establishing zero
 
-The `IntakeHardwareSim.java` will be similar to the real one with different logic within the methods.
+Homing moves a mechanism toward a known reference, detects it, and assigns a known position. A complete homing procedure also defines the direction, output, timeout, and behavior if the reference never appears.
 
-> Intake.java
-```Java
-/** public interface to be used by the rest of the robot */
-public class Intake extends SubsystemBase {
-    public Intake() {
-        ...
-    }
+A software limit depends on a trustworthy position measurement. If zero is wrong, a software limit can be wrong too. Physical testing must verify calibration and limits before unrestricted movement.
 
-    public Command runUntilCollect() {
-        ...
-    }
+## Further reading
 
-    public Command toss() {
-        ...
-    }
-}
-```
+* [FRCSoftware: Additional Motors](https://frcsoftware.org/learning-course/stage1/stage1a/kitbot-additional-motors/) — another motor-control example.
+* [B.4: Units, Ratios & Conventions](onboarding-b-4) — turn raw rotation into mechanism measurements.
 
-## Closing thoughts
-In this section we've learned how we can seperate our subsystem into layers for both clarity and simulating logic without a real robot. However, if we were to implement this boilerplate logic everytime we created a new subsystem, it would end up being extremely tedious. In the next section, we'll discuss how we can reduce.
+---
 
-[Previous Page: B.2 ~ Hardware](onboarding-b-2) | [Next Page: B.4 ~ The ServoIO & Base Subsystem Classes](onboarding-b-4) | [Home Page](Home)
+[Previous Page](onboarding-b-2) | [Next Page](onboarding-b-4) | [Home Page](Home)

@@ -1,55 +1,79 @@
-# B.4 The ServoIO & Base Subsystem Classes
-Lets talk about some of the team lib subsystem classes
+# B.4: Reading — Units, Ratios & Conventions
 
-## The Need for the Base Subsystem Classes
-Lets look at the methods we would find in the I/O layers of the 4 core subsystems.
+A number is useful only when we know what it measures. A motor turning at 60 revolutions per second is not necessarily a flywheel turning at 60 revolutions per second.
 
-![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-4-1.png)
-> Figure A
+## Quantities and units
 
-You may notice that these subsystems seem to have extremely similar methods; when writing I/O layers for each individual subsystem we end up writing a ton of boilerplate.
+Voltage, angle, angular velocity, distance, and linear velocity measure different things. RPM and revolutions per second are different units:
 
-To solve this, our team as created a generic servo I/O class named `ServoIO` to be used as a hardware interface. This is a generic interface that has multiple implementations, such as:
-* `ServoIOKrakenFoc` ~ an interface for Kraken x60/x44 motors using FOC control
-* `ServoIOKrakenSim` ~ a simulated interface for Kraken x60/x44s
-* `ServoIOSparkMax` ~ an interface for Servos compat with the Rev SparkMax
-
-In addition, we have seperated Subsystem Bases that come with existing commands and methods for the core subsystems:
-* `MotorSubsystem` ~ subsystem base for any motor subsystem
-* `ServoSubsystem` ~ subsystem base for a position controlled subsystem, such as an elevator or an arm
-* `FlywheelSubsystem` ~ subsystem base for a Flywheel shooter subsystem
-
-You can see the hierarchy of these classes in Fig. B
-
-![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-4-2.png)
-> Figure B
-
-## How can we actually utilize these classes?
-Lets try implementing a roller subsystem. For this subsystem, the `MotorSubsystem` base should suffice.
-
-We can build off a base by extending it:
-
-```Java
-package org.frc6423.robot.subsystems.roller;
-
-import org.frc6423.lib.driver.MotorSubsystem;
-import org.frc6423.lib.hardware.ServoIOKrakenFoc;
-
-/** A roller subsystem; extends {@link MotorSubsystem} */
-public class Roller extends MotorSubsystem {
-    public Roller() {
-        super(
-            new boolean[0], // If we have follower motors, we must create a boolean array expressing if their direction should be reveresed. This is a blank array here since this subsystem only has one motor
-            new ServoIOKrakenFoc(
-                RollerConstants.CANBUS_ID, 
-                RollerConstants.MOTOR_ID, 
-                RollerConstants.getTalonFxConfig()
-            ) // Here we define the ServoIO our subsystem will use, in this case it's the {@link ServoIOKrakenFoc}
-        );
-    }
-}
+```text
+revolutions per second = RPM / 60
+radians = revolutions × 2π
 ```
 
-You may notice that we take some values from a Constants class here by the name of `RollerConstants.java`. This file should contain all subsystem specific constants like motor ids and raw motor configurations.
+Names such as `targetRpm` and `heightMeters` show the units of plain Java numbers. A units library can make the quantity part of the type.
 
-[Previous Page: B.3 ~ The I/O Architecture](onboarding-b-3) | [Next Page: The Examples](onboarding-b-ex) | [Home Page](Home)
+## Ratio conventions
+
+We'll use this convention:
+
+```text
+reduction = motor revolutions / mechanism revolutions
+mechanism revolutions = motor revolutions / reduction
+mechanism velocity = motor velocity / reduction
+```
+
+For a motor driving a 60-tooth gear through a 12-tooth gear:
+
+```text
+reduction = 60 / 12 = 5
+10 motor revolutions = 2 mechanism revolutions
+```
+
+The total reduction is the product of the stage reductions. An external sensor may be on a different shaft from the motor, so its ratio is separate. Vendor fields such as rotor-to-sensor and sensor-to-mechanism describe specific relationships.
+
+The [pivot example](pivot-example) has separate motor-to-encoder and encoder-to-mechanism stages. The shaft connections determine which way around each ratio belongs.
+
+## Integer division
+
+In Java, `60 / 18` uses integer arithmetic and produces `3`, even when assigned to a double. Floating-point operands keep the fractional part:
+
+```java
+double stageRatio = 60.0 / 18.0;
+double toleranceRps = 500.0 / 60.0;
+```
+
+An incorrect ratio can affect feedback, setpoints, and limits at the same time.
+
+## Rotation and distance
+
+For a drum with an effective radius:
+
+```text
+cable travel = drum revolutions × 2π × drum radius
+```
+
+The rigging relationship then determines carriage travel. Drum radius and staging both affect the result. An angle unit does not become a distance unit simply because its numeric value looks reasonable.
+
+## Positive directions and reference positions
+
+A coordinate convention includes:
+
+* The viewing direction used when describing clockwise/counterclockwise.
+* Which mechanism motion is positive.
+* The reference position and sensor offset.
+* The minimum and maximum allowed position.
+
+A convenient roller convention is positive for intake and negative for eject. A convenient elevator convention is positive upward. These are choices that hardware configuration and simulation must implement consistently.
+
+In the pivot example, the invented targets are 90 degrees stowed, 45 degrees ejecting, and 0 degrees intaking. These define a training coordinate system, not measured robot calibration.
+
+## Further reading
+
+* [FRCSoftware: Operators](https://frcsoftware.org/learning-course/stage0/operators/) — review Java arithmetic.
+* [WPILib: Java Units](https://docs.wpilib.org/en/latest/docs/software/basic-programming/java-units.html) — quantities and conversions in robot code.
+* [FRCDesign: Mechanical Power Transmission](https://www.frcdesign.org/learning-course/stage1/1B/introduction/) — gearing and belts.
+
+---
+
+[Previous Page](onboarding-b-3) | [Next Page](onboarding-b-5) | [Home Page](Home)

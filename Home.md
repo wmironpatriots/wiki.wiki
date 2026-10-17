@@ -25,17 +25,15 @@ If you are a new member looking to start the onboarding process, you should firs
 Then you can start onboarding here:
 * [Onboarding Preface](onboarding-preface)
 
-## Learning Roadmap
+## Onboarding
 
-Use [FRCSoftware.org](https://frcsoftware.org/learning-course/) for the foundation exercises, with this wiki for team references and projects.
+* [A: Java](onboarding-a) — reading, then the required Fibonacci and elevator assignments.
+* [B: Mechanisms](onboarding-b) — project architecture and mechanism reading, followed by creating a simulation project and writing the roller/flywheel code.
+* [C: Coordinated Shooting](onboarding-c) — reading about coordination, controls, and faults, followed by the integrated shooting assignment.
+* [D: REBUILT Recode](onboarding-d) — work in pairs on the robot code.
+* [Final Evaluation](final) — demo your work and debug a problem.
 
-* [Onboarding A: Java Evaluation](onboarding-a) — Java foundation and evaluation.
-* [Onboarding B: Subsystems](onboarding-b) — mechanism and team-library references.
-* [Onboarding C: Simulation Project](onboarding-c) — individual implementations of a shared October project, followed by peer review.
-* [Onboarding D: REBUILT Recode](onboarding-d) — one shared robot project, with feature work in pairs and physical bring-up in November.
-* [Final Evaluation](final) — contribution demo, explanation, and debugging.
-
-Members who have completed the FRCSoftware exercises can start with Onboarding C and consult B as needed.
+Use the [code examples](onboarding-b-ex), [FRCSoftware](https://frcsoftware.org/learning-course/), and WPILib documentation for reference. Keep all your work on your username branch and submit it through your onboarding PR.
 
 <a name="where" /></a>
 

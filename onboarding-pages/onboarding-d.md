@@ -2,7 +2,7 @@
 
 Shared robot project: five pairs contribute different features to one REBUILT recode. Planning and simulation can begin before physical robot access in November.
 
-> Scaffold: requirements and lesson content are still to be written.
+> Project instructions to be written.
 
 ## Pages
 
@@ -16,5 +16,5 @@ Shared robot project: five pairs contribute different features to one REBUILT re
 
 ---
 
-[Previous Page: C.7](onboarding-c-7) | [Next Page: D.1](onboarding-d-1) | [Home Page](Home)
+[Previous Page: C.4](onboarding-c-4) | [Next Page: D.1](onboarding-d-1) | [Home Page](Home)
 

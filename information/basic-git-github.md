@@ -30,13 +30,16 @@ git push # Uploads your new commits to GitHub for others :)
 ```
 
 ### `branch` and `checkout`
-Running `git branch` will show what branch you're on
 
-Running `git branch -r` will show all available branches on GitHub 
+Running `git branch` shows your local branches. The star marks the one you're on. `git branch -r` lists remote branches.
 
-Running `git checkout branch-name` will open the branch called `branch-name`
+For onboarding, use one branch named after your GitHub username. Create it once using the [team workflow](git-and-github-workflow). To switch back to it later:
 
-Running `git checkout -b branch-name` creates a new branch called `branch-name`. This branch only exists on your computer, however you can push it to GitHub by running `git push --set-upstream origin branch-name`
+```sh
+git checkout YOUR_USERNAME
+```
+
+Replace `YOUR_USERNAME` with your username. Keep using this branch for every assignment.
 
 ### `status`
 Running `git status` shows you what changes are staged and which ones are unstaged
@@ -47,7 +50,7 @@ Running `git pull` downloads all new commits on the branch you're working on. **
 As said before, `git push` uploads your new commits to the GitHub branch
 
 ### Quick note about conflicts
-If Git ever says you have conflicts when pulling code, and you don't care about recent changes you've made, just run `git pull --force`
+If Git reports a conflict, ask an experienced member to help resolve it. Don't discard your changes or try force commands to get past the error.
 
 However, if Git says you have conflicts when pushing code, ***NEVER EVER FORCE PUSH***. Contact an experienced member immediately. 
 

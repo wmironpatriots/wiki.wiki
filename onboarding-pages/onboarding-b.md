@@ -1,24 +1,33 @@
-# Onboarding B: Subsystems
+# Onboarding B: Mechanisms
 
-Mechanism and team-library reference material to use alongside FRCSoftware and the projects in Onboarding C and D.
+In B, you'll read about mechanism code, then build a roller and flywheel in simulation. Keep using your username branch and onboarding PR from A.
 
-## Concepts
+**Pages marked Reading explain the code. Pages marked Assignment contain the work to push.** Code snippets in a reading page are examples.
 
-* [B.1: Intro to Subsystems](onboarding-b-1)
-* [B.2: Hardware](onboarding-b-2)
-* [B.3: The I/O Architecture](onboarding-b-3)
-* [B.4: The ServoIO & Base Subsystem Classes](onboarding-b-4)
+## Work through these in order
 
-## Examples
+| Page | Type |
+|---|---|
+| [B.1: Robot Projects & OpModes](onboarding-b-1) | Reading |
+| [B.2: Understanding a Mechanism](onboarding-b-2) | Reading |
+| [B.3: Hardware, Sensors & Calibration](onboarding-b-3) | Reading |
+| [B.4: Units, Ratios & Conventions](onboarding-b-4) | Reading |
+| [B.5: Real & Simulated I/O](onboarding-b-5) | Reading |
+| [B.6: Logging & Mechanism Debugging](onboarding-b-6) | Reading |
+| [B.7: Controlling a Roller](onboarding-b-7) | Reading |
+| [B.8: Intake & Piece Detection](onboarding-b-8) | Assignment |
+| [B.9: Feedback & Flywheel Readiness](onboarding-b-9) | Reading |
+| [B.10: Flywheel Control & Readiness](onboarding-b-10) | Assignment |
+| [B.11: Position-Controlled Mechanisms](onboarding-b-11) | Reading |
 
-* [Example Setup](onboarding-b-ex)
-* [B.5: Roller Subsystem](onboarding-b-5)
-* [B.6: Flywheel Shooter Subsystem](onboarding-b-6)
-* [B.7: Pivoting Intake Subsystem](onboarding-b-7)
-* [B.8: Elevator Subsystem](onboarding-b-8)
+## Reviews
 
-Use these examples as needed; implementing all four is not required before starting [Onboarding C: Simulation Project](onboarding-c).
+Ask for review after B.8 and B.10. B.8 includes creating the project, running simulation, and implementing the roller. Push each update to the same branch and comment on your onboarding PR when it's ready.
 
---- 
+## Code examples
 
-[Concepts: B.1](onboarding-b-1) | [Next Project: Onboarding C](onboarding-c) | [Home Page](Home)
+The [mechanism examples](onboarding-b-ex) include diagrams, CAD links, motor configurations, and team-library code. They are reference material for the reading above.
+
+---
+
+[Previous Page](onboarding-a) | [Next Page](onboarding-b-1) | [Home Page](Home)

@@ -1,43 +1,65 @@
-# B.2 Hardware
-> NOTE: this page is marked for a rewrite as it has been deemed lacking
-Since subsystems are collections of hardware, we need to understand common types of hardware found in subsystems. For the purpose of writing software, we only care about the **electrical hardware components** in a subsystem.
+# B.2: Reading — Understanding a Mechanism
 
-Hardware can be divided into two catagories: **Inputs & Outputs**.
+Let's split the robot into smaller parts. A mechanism is a physical assembly that does something, such as collecting a piece or rotating an arm. A subsystem is how our software groups related hardware and exposes useful actions.
 
-# Output Hardware
-## Servo Motors
+## Mechanism behavior
 
-![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-2-1.png)
+Consider a pivoting intake. It can rotate outward, run its rollers, detect a piece, and return to its stowed position. Those actions involve two independently controlled motions: the pivot and the rollers.
 
-The main type of output device used in modern FRC are servo motors. Motors convert electrical energy into angular movement. The main type of servo we use is the Kraken x44/x60. What makes these motors a servo is the fact that they come with many integrated sensors for deriving the position, velocity, temperature, and more of a motor. The main integrated sensor is its relative encoder, which you can read more about in the encoder section.
+We may give those motions separate software ownership so that one action can rotate the pivot while another runs the rollers. The important question is which actions should be allowed to control each output at the same time. Splitting classes alone does not solve coordination; commands must declare ownership consistently.
 
-# Input Hardware
-Input hardware, aka sensors, are used to derive information about the robots state that can then be used to control desired output. There are many sensors that we use on the robot that we must consider.
+A useful description of the intake is:
 
-## Limit Switches (digital sensor)
+| Part | Output | Input | Requested action |
+|---|---|---|---|
+| Rollers | Motor voltage | Piece sensor, motor velocity | Intake, hold, eject |
+| Pivot | Motor output | Pivot angle | Stow, deploy, move to eject angle |
 
-![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-2-2.png)
+The physical mechanism, the subsystem class, and the commands using it are three different parts of the design.
 
-A limit switch are a simple digital sensor that returns 1 when pressed and 0 when not. These can be used for various things, like detected when a mechanism hits the button at its homing point, or checking when a game piece has reached a location
+## Four common mechanism patterns
 
-Limit switches aren't used that often in modern FRC due to their fragility. 
+### Rollers
 
-## Beambreak Sesnors (digital sensor)
+![Roller intake](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-1-1.png)
 
-![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-2-3.png)
+Rollers move game pieces through contact with rotating wheels. Many can start with simple voltage control and sensor-based stopping. Different roller stages may need independent control even if they share one physical intake.
 
-A beambreak has two parts: an emitter and a reciver. The emitter shoots out a beam that is recived by the reciver accross from it. When the reciver can see the beam, it returns as 1, else it returns as 0.
+### Flywheel shooters
 
-Beambreaks can be useful for telling when a game pieces passes through a certain point. 
+![Flywheel shooter](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-1-2.gif)
 
-## Encoders
+A flywheel shooter stores rotational energy and transfers some of it to a game piece. Its software commonly controls wheel velocity and reports whether the measured speed is suitable for feeding.
 
-![img-info](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-2-4.png)
+### Pivots
 
-Encoders are devices that measure rotational position. We usually use them to measure things like the rotational position of swerve pivot motors and arm motors. However, we also utilize them for things like measuring the speed of a flywheel motor and the position of an elevator. In modern FRC, most servos such as the Kraken come with an integrated encoder called a relative encoder.
+![Pivot mechanism](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-1-3.gif)
 
-Relative encoders always measure displacement from their initialization position, aka the position they were at when turned on. This can be frustrating when dealing with a mechanism like an arm, where we must precicly move it to a position relative to a fixed point.
+A pivot, often called an arm, rotates around a shaft. Its software usually controls angle within a limited range and accounts for gravity.
 
-This is where absolute encoders come in. ABS encoders store positions physically, with something like a magnet. ABS encoders can store a position between 0-360 degrees, making them suitable for mechanisms like arms. However, when dealing with mechanisms such as elevators where the motor rotates past 360 degrees, ABS encoders are absolutely useless. Instead we must use a zeroing method and rely on a relative encoder.
+### Elevators
 
-[Previous Page: B.1 ~ Intro to Subsystems](onboarding-b-1) | [Next Page: B.3 ~ The I/O Architecture](onboarding-b-3) | [Home Page](Home)
+![Elevator mechanism](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-1-4.gif)
+
+An elevator moves a carriage or another mechanism along a linear path.
+
+![Elevator staging](https://raw.githubusercontent.com/wiki/wmironpatriots/wiki/onboarding-pages/onboarding-b-1-5.gif)
+
+Continuous and cascade rigging produce different relationships between drum movement and carriage movement. In a typical cascade arrangement, each moving stage extends relative to the stage below it, so the final carriage moves farther than one stage alone. The rigging determines how motor rotations translate into carriage height.
+
+These are recurring patterns, not an exhaustive list of robot subsystems.
+
+## State and requests
+
+A request describes what we want: "run at this speed" or "move to this angle." Measured state describes what is happening. Requested speed is not evidence that the flywheel reached that speed.
+
+Other code should be able to ask useful questions such as "is a piece present?" or "is the pivot at its target?" without knowing motor IDs or vendor configuration details.
+
+## Further reading
+
+* [FRCSoftware: Command-Based Concepts](https://frcsoftware.org/learning-course/stage1/stage1b/command-based-overview/) — another explanation of actions and shared mechanism ownership.
+* [FRCDesign: Shooter](https://www.frcdesign.org/learning-course/stage2/2A/introduction/) and [Elevator](https://www.frcdesign.org/learning-course/stage2/2D/introduction/) — mechanical background.
+
+---
+
+[Previous Page](onboarding-b-1) | [Next Page](onboarding-b-3) | [Home Page](Home)
