@@ -1,5 +1,13 @@
 Welcome to onboarding, the process of getting you up to speed with our team's coding standards, practices, and workflows!
 
+## Learning Roadmap
+
+Complete the [FRCSoftware foundation exercises](https://frcsoftware.org/learning-course/), using [Onboarding A](onboarding-a) for the Java evaluation and [Onboarding B](onboarding-b) as subsystem reference material.
+
+Then continue with [Onboarding C: Simulation Project](onboarding-c), followed by [Onboarding D: REBUILT Recode](onboarding-d) and the [Final Evaluation](final). If the FRCSoftware exercises are already complete, start at C.
+
+The project pages are scaffolds; detailed requirements and lessons will be added later.
+
 ## Prerequisites
 **You should read these pages before continuing:**
 * [Essential Information about our **Team's Guidelines and Practices**](cont-index)

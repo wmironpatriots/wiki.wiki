@@ -1,29 +1,48 @@
-# [Home](home)
-# Team Information
-  * [Subteam Structure](subteam-structure)
-  * [Our Contributor Code of Conduct](code-of-conduct)
-  * [Style Guide](style-guide)
+# [Home](Home)
 
 # Onboarding
-  * [Preface](onboarding-preface)
-    * [Onboarding A: Java Evaluation](onboarding-a)
-    * [Onboarding B: Subsystems](onboarding-b)
-      * [B.1: Intro to Subsystems](onboarding-b-1)
-      * [B.2: Hardware (TO REDO)](onboarding-b-2)
-      * [B.3: The I/O Architecture](onboarding-b-3)
-      * [B.4: The ServoIO & Base Subsystem Classes](onboarding-b-4)
-      * [The Examples](onboarding-b-ex)
-        * [B.5: Ex. 1 ~ Roller Subsystem](onboarding-b-5)
-        * [B.6: Ex. 2 ~ Flywheel Shooter Subsystem](onboarding-b-6)
-        * [B.7: Ex. 3 ~ Pivoting Intake Subsystem](onboarding-b-7)
-        * [B.8: Ex. 4 ~ Elevator Subsystem](onboarding-b-8)
-      * Evaluations
-        * Evaluation 1: FRC 1690's 2024 Pivot Shooter
-        * Evaluation 2: FRC 6328's 2024 Backpack
-        * Evaluation 3: FRC 1678's 2023 Arm Pivot
-    * [Final Evaluation]
+  * [Preface & Learning Roadmap](onboarding-preface)
+  * [Onboarding A: Java Evaluation](onboarding-a)
+  * [Onboarding B: Subsystems](onboarding-b)
+    * [B.1: Intro to Subsystems](onboarding-b-1)
+    * [B.2: Hardware (To Rewrite)](onboarding-b-2)
+    * [B.3: The I/O Architecture](onboarding-b-3)
+    * [B.4: The ServoIO & Base Subsystem Classes](onboarding-b-4)
+    * [Example Setup](onboarding-b-ex)
+    * [B.5: Roller Subsystem](onboarding-b-5)
+    * [B.6: Flywheel Shooter Subsystem](onboarding-b-6)
+    * [B.7: Pivoting Intake Subsystem](onboarding-b-7)
+    * [B.8: Elevator Subsystem](onboarding-b-8)
+  * [Onboarding C: Simulation Project](onboarding-c)
+    * [C.1: Simulation Setup](onboarding-c-1)
+    * [C.2: Intake & Piece Detection](onboarding-c-2)
+    * [C.3: Flywheel Control & Readiness](onboarding-c-3)
+    * [C.4: Feeding & Shooting Sequence](onboarding-c-4)
+    * [C.5: Operator Controls & Cancellation](onboarding-c-5)
+    * [C.6: Fault Handling & Recovery](onboarding-c-6)
+    * [C.7: Logging, Debugging & Peer Review](onboarding-c-7)
+  * [Onboarding D: REBUILT Recode](onboarding-d)
+    * [D.1: Robot Overview & Hardware Map](onboarding-d-1)
+    * [D.2: Project Setup & Architecture](onboarding-d-2)
+    * [D.3: Pair Assignments & Feature Planning](onboarding-d-3)
+    * [D.4: Feature Development & Simulation](onboarding-d-4)
+    * [D.5: Whole-Robot Integration](onboarding-d-5)
+    * [D.6: Hardware Bring-Up & Tuning](onboarding-d-6)
+    * [D.7: Acceptance Testing & Cross-Training](onboarding-d-7)
+  * [Final Evaluation](final)
 
 # Tool Guides
   * [Install Tooling](install-tooling)
-  * [Intro to Filesystems and common CLI tools](filesystems-and-cli)
-  * [Intro to Git and GitHub (OUTDATED)](basic-git-github)
+  * [Filesystems & CLI Basics](filesystems-and-cli)
+  * [Git & GitHub Basics (To Update)](basic-git-github)
+  * [Team GitHub Workflow](git-and-github-workflow)
+
+# Team Information
+  * [Guidelines & Practices](cont-index)
+  * [Subteam Structure](subteam-structure)
+  * [Code of Conduct](code-of-conduct)
+  * [Style Guide](style-guide)
+
+# Learning Resources
+  * [FRCSoftware Learning Course](https://frcsoftware.org/learning-course/)
+  * [WPILib Documentation](https://docs.wpilib.org/)

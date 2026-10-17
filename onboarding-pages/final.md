@@ -1,7 +1,9 @@
-This is a stub, "a short and simple placeholder for a page that is not yet written for production needs"
+# Final Evaluation
 
-please come back later :)
+> Scaffold: evaluation criteria to be written.
+
+Demonstrate a REBUILT recode contribution, explain its behavior, and diagnose a fault in an area written by another pair.
 
 ---
 
-[Home Page](Home)
+[Previous Page: D.7](onboarding-d-7) | [Home Page](Home)

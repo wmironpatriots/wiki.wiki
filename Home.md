@@ -25,6 +25,18 @@ If you are a new member looking to start the onboarding process, you should firs
 Then you can start onboarding here:
 * [Onboarding Preface](onboarding-preface)
 
+## Learning Roadmap
+
+Use [FRCSoftware.org](https://frcsoftware.org/learning-course/) for the foundation exercises, with this wiki for team references and projects.
+
+* [Onboarding A: Java Evaluation](onboarding-a) — Java foundation and evaluation.
+* [Onboarding B: Subsystems](onboarding-b) — mechanism and team-library references.
+* [Onboarding C: Simulation Project](onboarding-c) — individual implementations of a shared October project, followed by peer review.
+* [Onboarding D: REBUILT Recode](onboarding-d) — one shared robot project, with feature work in pairs and physical bring-up in November.
+* [Final Evaluation](final) — contribution demo, explanation, and debugging.
+
+Members who have completed the FRCSoftware exercises can start with Onboarding C and consult B as needed.
+
 <a name="where" /></a>
 
 ## Where can I get help or report an issue?
